@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Instituto CIANO">
+  <rect width="64" height="64" rx="14" fill="#0A2239"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round">
+    <path d="M19 19c4.5-2.6 8.5-2.6 13 0s8.5 2.6 13 0"/>
+    <path d="M13 24.5c6-3 12-3 19 0s13 3 19 0"/>
+    <path d="M11 30.5c7-3.2 14-3.2 21 0s14 3.2 21 0"/>
+    <path d="M11 36.5c7-3.2 14-3.2 21 0s14 3.2 21 0"/>
+    <path d="M14 42.5c6-2.8 12-2.8 18 0s12 2.8 18 0"/>
+    <path d="M20 48c4-2 8-2 12 0s8 2 12 0"/>
+  </g>
+</svg>
