@@ -66,17 +66,7 @@
     sections.forEach((sec) => observer.observe(sec));
   }
 
-  // 4. Sponsor CTA Pre-fill Subject
-  const subjectInput = document.querySelector('#assunto');
-  document.querySelectorAll('[data-prefill-subject]').forEach((cta) => {
-    cta.addEventListener('click', () => {
-      if (subjectInput) {
-        subjectInput.value = cta.getAttribute('data-prefill-subject') || '';
-      }
-    });
-  });
-
-  // 5. Team Role Filter
+  // 4. Team Role Filter
   const filterButtons = document.querySelectorAll('.filter-btn[data-filter]');
   const teamCards = document.querySelectorAll('.team-card[data-role]');
 
@@ -91,7 +81,7 @@
     });
   });
 
-  // 6. SNCT Gallery Lightbox
+  // 5. SNCT Gallery Lightbox
   const galleryTriggers = Array.from(document.querySelectorAll('.gallery-item[data-lightbox-src]'));
   const lightbox = document.querySelector('#lightbox');
   const lightboxImg = document.querySelector('#lightbox-img');
@@ -141,7 +131,7 @@
     });
   }
 
-  // 7. Contact Form Submission (Static-safe mailto + optional FORM_ENDPOINT)
+  // 6. Contact Form Submission (Static-safe mailto + optional FORM_ENDPOINT)
   const form = document.querySelector('#contact-form');
   const statusEl = document.querySelector('#form-status');
 

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Instituto CIANO — Design System & Layout
-   Palette & typography derived from the Projeto Vida presentation slides
+   Color palette, typography & layout rhythm inspired by the CIANO deck
    ========================================================================== */
 
 :root {
@@ -33,7 +33,7 @@
 
   --shadow-card-light: 0 6px 22px rgba(10, 34, 57, 0.06);
   --shadow-card-hover: 0 12px 28px rgba(10, 34, 57, 0.11);
-  --shadow-photo: 0 18px 40px rgba(4, 14, 24, 0.35);
+  --shadow-photo: 0 18px 40px rgba(4, 14, 24, 0.25);
 
   --header-height: 76px;
   --container-max: 1180px;
@@ -147,7 +147,7 @@ button {
   color: var(--text-dark-body);
 }
 
-/* Watermark Emblem (Slide 2 & 3 top-right CIANO wave globe) */
+/* Watermark Emblem */
 .has-watermark {
   position: relative;
 }
@@ -208,12 +208,6 @@ button {
 
 .section-header {
   margin-bottom: 42px;
-}
-
-.section-subtitle-light {
-  margin-top: 12px;
-  font-size: 1.05rem;
-  color: var(--text-dark-muted);
 }
 
 .lead-dark {
@@ -331,7 +325,7 @@ button {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
 }
 
 .nav-link {
@@ -405,16 +399,16 @@ button {
 }
 
 /* ==========================================================================
-   1. Hero — Slide 1 Template
+   1. Hero — Slide 1 Template with Original Sea Photo
    ========================================================================== */
 .hero {
   position: relative;
   min-height: 100vh;
-  min-height: 680px;
+  min-height: 660px;
   display: flex;
   align-items: flex-end;
   padding-top: calc(var(--header-height) + 48px);
-  padding-bottom: 36px;
+  padding-bottom: 40px;
   overflow: hidden;
   background-color: var(--navy-900);
 }
@@ -429,7 +423,7 @@ button {
   width: 100%;
   height: 76%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 45%;
 }
 
 .hero-overlay {
@@ -437,17 +431,17 @@ button {
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(10, 34, 57, 0.34) 0%,
-    rgba(10, 34, 57, 0.30) 28%,
-    rgba(10, 34, 57, 0.88) 58%,
-    var(--navy-900) 74%,
+    rgba(10, 34, 57, 0.38) 0%,
+    rgba(10, 34, 57, 0.44) 30%,
+    rgba(10, 34, 57, 0.9) 60%,
+    var(--navy-900) 76%,
     var(--navy-950) 100%
   );
 }
 
 .hero-content {
   width: 100%;
-  padding-top: 190px;
+  padding-top: 170px;
 }
 
 .hero-grid {
@@ -460,32 +454,27 @@ button {
 .hero-title {
   font-family: var(--font-serif);
   font-weight: 900;
-  font-size: clamp(2.6rem, 5.4vw, 4.1rem);
-  line-height: 1.05;
+  font-size: clamp(2.5rem, 5.2vw, 4rem);
+  line-height: 1.06;
   color: var(--white);
   letter-spacing: 0.01em;
 }
 
 .hero-subtitle {
   margin-top: 12px;
-  font-size: clamp(1.08rem, 1.8vw, 1.38rem);
+  font-size: clamp(1.06rem, 1.75vw, 1.34rem);
   font-weight: 400;
   color: var(--white);
 }
 
 .hero-tagline {
-  margin-top: 10px;
+  margin-top: 16px;
+  max-width: 60ch;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.08rem, 1.8vw, 1.35rem);
+  font-size: clamp(1.02rem, 1.55vw, 1.22rem);
+  line-height: 1.55;
   color: var(--coral-400);
-}
-
-.hero-bridge {
-  margin-top: 18px;
-  max-width: 58ch;
-  font-size: 0.96rem;
-  color: var(--text-light);
 }
 
 .hero-actions {
@@ -519,80 +508,18 @@ button {
   margin-top: 38px;
   padding-top: 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
 }
 
-.hero-realizacao {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  max-width: 74ch;
-}
-
-.credits-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--text-light-muted);
-  flex-shrink: 0;
-}
-
-.credits-list {
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: var(--text-light-muted);
-}
-
-.hero-season {
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--coral-400);
-  white-space: nowrap;
+.hero-purpose {
+  max-width: 78ch;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--text-light);
 }
 
 /* ==========================================================================
    2. O Instituto & Missão (Light)
    ========================================================================== */
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 32px;
-  align-items: start;
-  margin-bottom: 40px;
-}
-
-.intro-lead {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  font-size: 1.05rem;
-  color: var(--text-dark-body);
-}
-
-.mission-card {
-  background: var(--white);
-  border: 1px solid var(--ice-200);
-  border-left: 4px solid var(--coral-500);
-  border-radius: var(--radius-md);
-  padding: 26px 28px;
-  box-shadow: var(--shadow-card-light);
-}
-
-.mission-card .eyebrow {
-  margin-bottom: 8px;
-}
-
-.mission-text {
-  font-size: 0.96rem;
-  color: var(--text-dark);
-  line-height: 1.7;
-}
-
-/* Cards Light / Dark shared numbering */
 .card-light {
   background: var(--white);
   border: 1px solid var(--ice-200);
@@ -616,7 +543,7 @@ button {
 
 .card-num {
   display: inline-block;
-  font-size: 0.92rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--coral-500);
   margin-bottom: 10px;
@@ -628,22 +555,43 @@ button {
   gap: 22px;
 }
 
-.pillar-card h3,
-.eco-card h3 {
+.pillar-card h3 {
   font-size: 1.08rem;
   font-weight: 700;
   color: var(--navy-900);
   margin-bottom: 10px;
 }
 
-.pillar-card p,
-.eco-card p {
+.pillar-card p {
   font-size: 0.94rem;
   color: var(--text-dark-body);
 }
 
+.mission-card {
+  background: var(--white);
+  border: 1px solid var(--ice-200);
+  border-left: 4px solid var(--coral-500);
+  border-radius: var(--radius-md);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-card-light);
+}
+
+.mission-banner {
+  margin-top: 26px;
+}
+
+.mission-card .eyebrow {
+  margin-bottom: 8px;
+}
+
+.mission-text {
+  font-size: 0.98rem;
+  color: var(--text-dark);
+  line-height: 1.72;
+}
+
 .values-strip {
-  margin-top: 28px;
+  margin-top: 24px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
@@ -671,122 +619,29 @@ button {
 }
 
 /* ==========================================================================
-   3. Projeto Vida · Como Funciona (Dark)
+   3. Áreas de Atuação (Dark — Slide 3 Asymmetric 2-Column Layout)
    ========================================================================== */
-.vida-split {
+.atuacao-split {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 40px;
-  align-items: center;
-  margin-bottom: 42px;
-}
-
-.vida-photo-frame {
-  background: var(--navy-800);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-photo);
-}
-
-.vida-photo-frame img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-}
-
-.vida-photo-frame figcaption {
-  padding: 12px 18px;
-  font-size: 0.84rem;
-  color: var(--text-light-muted);
-}
-
-.tempos-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.tempo-card h3 {
-  font-size: 1.08rem;
-  font-weight: 700;
-  color: var(--white);
-  margin-bottom: 8px;
-}
-
-.tempo-card p {
-  font-size: 0.93rem;
-  color: var(--text-light);
-}
-
-/* ==========================================================================
-   4. A Jornada · 8 Episódios (Slide 2 Exact Grid)
-   ========================================================================== */
-.episodes-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.episode-card {
-  min-height: 146px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 22px 22px 26px;
-}
-
-.episode-card .card-num {
-  font-size: 1.02rem;
-  margin-bottom: 12px;
-}
-
-.episode-card h3 {
-  font-size: 0.98rem;
-  font-weight: 700;
-  line-height: 1.42;
-  color: var(--navy-900);
-}
-
-.jornada-callout {
-  margin-top: 32px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--text-dark);
-}
-
-.callout-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--coral-500);
-  flex-shrink: 0;
-}
-
-/* ==========================================================================
-   5. Para o Patrocinador (Slide 3 Exact Layout)
-   ========================================================================== */
-.sponsor-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 0.95fr 1.05fr;
   gap: 48px;
-  align-items: center;
+  align-items: start;
 }
 
-.sponsor-list {
-  margin-top: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
+.atuacao-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 24px;
 }
 
-.sponsor-item {
+.atuacao-item {
+  background: var(--navy-800);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 20px;
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: 14px;
 }
 
 .badge-num {
@@ -804,110 +659,70 @@ button {
   margin-top: 2px;
 }
 
-.sponsor-item h3 {
-  font-size: 1.04rem;
+.atuacao-item h3 {
+  font-size: 1.02rem;
   font-weight: 700;
   color: var(--white);
   margin-bottom: 4px;
 }
 
-.sponsor-item p {
-  font-size: 0.93rem;
+.atuacao-item p {
+  font-size: 0.9rem;
   color: var(--text-light-muted);
   line-height: 1.55;
 }
 
-.sponsor-cta-wrap {
-  margin-top: 30px;
-}
-
-.eco-photo-card {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-photo);
-  border-bottom: 5px solid var(--white);
-  background: var(--navy-800);
-}
-
-.eco-photo-card img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.ods-block {
-  margin-top: 28px;
-}
-
-.ods-heading {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--text-light-muted);
-  margin-bottom: 14px;
-}
-
-.ods-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.ods-tile {
-  background: var(--navy-800);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-md);
-  padding: 18px 10px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.ods-code {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--coral-400);
-}
-
-.ods-label {
-  font-size: 0.78rem;
-  color: var(--text-light);
-}
-
-.ods-footnote {
-  margin-top: 16px;
-  font-size: 0.85rem;
-  color: var(--text-light-muted);
-}
-
 /* ==========================================================================
-   6. Áreas de Atuação (Light)
+   4. Projetos: Projeto Vida (Light)
    ========================================================================== */
-.atuacao-top {
+.project-split {
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 36px;
-  align-items: end;
-  margin-bottom: 40px;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 42px;
+  align-items: start;
 }
 
-.atuacao-copy {
+.project-copy {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 18px;
   font-size: 1rem;
   color: var(--text-dark-body);
 }
 
-.ecosystem-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+.project-subblock {
+  background: var(--white);
+  border: 1px solid var(--ice-200);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-card-light);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-subblock h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--navy-900);
+}
+
+.project-photo-frame {
+  background: var(--white);
+  border: 1px solid var(--ice-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-photo);
+}
+
+.project-photo-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
 /* ==========================================================================
-   7. Projetos & 22ª SNCT (Dark)
+   5. 22ª SNCT (Dark)
    ========================================================================== */
 .snct-copy {
   max-width: 78ch;
@@ -962,7 +777,7 @@ button {
 }
 
 /* ==========================================================================
-   8. Parceiros (Light)
+   6. Parceiros (Light)
    ========================================================================== */
 .partners-grid {
   display: grid;
@@ -989,29 +804,8 @@ button {
   object-fit: contain;
 }
 
-.coalition-strip {
-  margin-top: 24px;
-  padding: 16px 20px;
-  border-radius: var(--radius-md);
-  background: var(--white);
-  border: 1px solid var(--ice-200);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.9rem;
-  color: var(--text-dark-body);
-}
-
-.coalition-label {
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--coral-500);
-}
-
 /* ==========================================================================
-   9. Nossa Equipe (Dark)
+   7. Nossa Equipe (Dark)
    ========================================================================== */
 .team-header {
   display: flex;
@@ -1108,7 +902,7 @@ button {
 }
 
 /* ==========================================================================
-   10. Contato & Rodapé
+   8. Contato & Rodapé
    ========================================================================== */
 .section-footer {
   background: var(--navy-950);
@@ -1405,10 +1199,6 @@ button {
     display: none;
   }
 
-  .episodes-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .partners-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1446,33 +1236,19 @@ button {
     display: inline-flex;
   }
 
-  .intro-grid,
-  .vida-split,
-  .sponsor-grid,
-  .atuacao-top,
+  .atuacao-split,
+  .project-split,
   .contact-grid {
     grid-template-columns: 1fr;
   }
 
   .pillars-grid,
-  .tempos-grid,
-  .ecosystem-grid,
   .team-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero-emblem {
     display: none;
-  }
-
-  .hero-credits {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .hero-realizacao {
-    flex-direction: column;
-    gap: 4px;
   }
 }
 
@@ -1482,7 +1258,7 @@ button {
   }
 
   .hero-content {
-    padding-top: 150px;
+    padding-top: 140px;
   }
 
   .hero-media img {
@@ -1490,18 +1266,12 @@ button {
   }
 
   .pillars-grid,
-  .tempos-grid,
-  .episodes-grid,
-  .ecosystem-grid,
+  .atuacao-list,
   .gallery-grid,
   .team-grid,
   .values-strip,
   .form-row {
     grid-template-columns: 1fr;
-  }
-
-  .ods-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .partners-grid {
