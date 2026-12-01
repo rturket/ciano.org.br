@@ -901,6 +901,17 @@ button {
   line-height: 1.62;
 }
 
+.team-link {
+  color: var(--coral-400);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+
+.team-link:hover {
+  color: var(--white);
+}
+
 /* ==========================================================================
    8. Contato & Rodapé
    ========================================================================== */

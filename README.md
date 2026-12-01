@@ -4,7 +4,7 @@ Site estático limpo, responsivo e sem dependências externas de frameworks ou p
 
 ## Estrutura do Projeto
 
-- `index.html` — Página principal com Início, O Instituto (pilares, missão e valores), Áreas de Atuação, Projetos (Projeto Vida e 22ª SNCT), Parceiros, Nossa Equipe (16 membros com filtro) e Contato.
+- `index.html` — Página principal com Início, O Instituto (pilares, missão e valores), Áreas de Atuação, Projetos (Projeto Vida e 22ª SNCT), Parceiros, Nossa Equipe (17 membros com filtro) e Contato.
 - `404.html` — Página de fallback para rotas não encontradas.
 - `css/styles.css` — Sistema visual completo e responsivo.
 - `js/main.js` — Menu responsivo, destaque de seção ativa, filtro da equipe, galeria com lightbox e formulário de contato estático.
