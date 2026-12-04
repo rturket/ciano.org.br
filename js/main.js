@@ -46,8 +46,9 @@
 
   // 3. Active Section Highlighting
   const navLinks = Array.from(document.querySelectorAll('.site-nav .nav-link[href^="#"]'));
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
+  const observedIds = ['inicio', 'instituto', 'atuacao', 'projetos', 'snct', 'parceiros', 'equipe', 'editais', 'contato'];
+  const sections = observedIds
+    .map((id) => document.getElementById(id))
     .filter(Boolean);
 
   if ('IntersectionObserver' in window && sections.length > 0) {
@@ -55,9 +56,10 @@
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const id = `#${entry.target.id}`;
+          const rawId = entry.target.id;
+          const targetHref = rawId === 'snct' ? '#projetos' : rawId === 'contato' ? '' : `#${rawId}`;
           navLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.getAttribute('href') === id);
+            link.classList.toggle('is-active', Boolean(targetHref) && link.getAttribute('href') === targetHref);
           });
         });
       },
@@ -73,11 +75,40 @@
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const role = btn.getAttribute('data-filter');
-      filterButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+      filterButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
       teamCards.forEach((card) => {
         const show = role === 'all' || card.getAttribute('data-role') === role;
         card.hidden = !show;
       });
+    });
+  });
+
+  // 4b. Editais Status Filter
+  const editalFilterButtons = document.querySelectorAll('.filter-btn[data-edital-filter]');
+  const editalCards = document.querySelectorAll('.edital-card[data-status]');
+  const editaisEmpty = document.getElementById('editais-empty');
+
+  editalFilterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const status = btn.getAttribute('data-edital-filter');
+      editalFilterButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      let visibleCount = 0;
+      editalCards.forEach((card) => {
+        const show = status === 'all' || card.getAttribute('data-status') === status;
+        card.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+      if (editaisEmpty) {
+        editaisEmpty.hidden = visibleCount > 0;
+      }
     });
   });
 
@@ -86,7 +117,13 @@
   const lightbox = document.querySelector('#lightbox');
   const lightboxImg = document.querySelector('#lightbox-img');
   const lightboxCaption = document.querySelector('#lightbox-caption');
+  const lightboxCounter = document.querySelector('#lightbox-counter');
+  const lightboxCloseBtn = lightbox?.querySelector('.lightbox-close');
+  const lightboxFocusables = lightbox
+    ? Array.from(lightbox.querySelectorAll('button'))
+    : [];
   let activeIndex = 0;
+  let lastFocusedEl = null;
 
   const renderLightbox = (index) => {
     if (!galleryTriggers.length || !lightbox || !lightboxImg || !lightboxCaption) return;
@@ -95,19 +132,28 @@
     lightboxImg.src = item.getAttribute('data-lightbox-src') || '';
     lightboxImg.alt = item.getAttribute('data-lightbox-alt') || '';
     lightboxCaption.textContent = item.getAttribute('data-lightbox-alt') || '';
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `${activeIndex + 1} / ${galleryTriggers.length}`;
+    }
   };
 
   const openLightbox = (index) => {
     if (!lightbox) return;
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     renderLightbox(index);
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
+    lightboxCloseBtn?.focus();
   };
 
   const closeLightbox = () => {
     if (!lightbox) return;
     lightbox.hidden = true;
     document.body.style.overflow = '';
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
+    lastFocusedEl = null;
   };
 
   if (lightbox && galleryTriggers.length) {
@@ -115,7 +161,7 @@
       btn.addEventListener('click', () => openLightbox(idx));
     });
 
-    lightbox.querySelector('.lightbox-close')?.addEventListener('click', closeLightbox);
+    lightboxCloseBtn?.addEventListener('click', closeLightbox);
     lightbox.querySelector('.lightbox-prev')?.addEventListener('click', () => renderLightbox(activeIndex - 1));
     lightbox.querySelector('.lightbox-next')?.addEventListener('click', () => renderLightbox(activeIndex + 1));
 
@@ -125,9 +171,23 @@
 
     document.addEventListener('keydown', (e) => {
       if (lightbox.hidden) return;
-      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'Escape') {
+        closeLightbox();
+        return;
+      }
       if (e.key === 'ArrowLeft') renderLightbox(activeIndex - 1);
       if (e.key === 'ArrowRight') renderLightbox(activeIndex + 1);
+      if (e.key === 'Tab' && lightboxFocusables.length > 0) {
+        const first = lightboxFocusables[0];
+        const last = lightboxFocusables[lightboxFocusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
   }
 
@@ -149,6 +209,12 @@
       const email = form.email.value.trim();
       const assunto = form.assunto.value.trim() || 'Contato via site Instituto CIANO';
       const mensagem = form.mensagem.value.trim();
+
+      if (!nome) {
+        setStatus('Por favor, informe seu nome.', 'error');
+        form.nome.focus();
+        return;
+      }
 
       if (!email || !email.includes('@')) {
         setStatus('Por favor, informe um endereço de e-mail válido.', 'error');

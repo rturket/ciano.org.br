@@ -10,7 +10,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Instituto CIANO — Ciência, Inovação e Economia Azul">
   <meta property="og:description" content="Centro de Iniciativas Ambientais, Navais e Oceanográficas. Pesquisas, monitoramento ambiental, tecnologia e educação oceânica.">
-  <meta property="og:image" content="assets/img/hero-mar.png">
+  <meta property="og:image" content="https://ciano.org.br/assets/img/hero-mar.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,6 +47,7 @@
         <a class="nav-link" href="#projetos">Projetos</a>
         <a class="nav-link" href="#parceiros">Parceiros</a>
         <a class="nav-link" href="#equipe">Equipe</a>
+        <a class="nav-link" href="#editais">Editais</a>
         <a class="nav-cta" href="#contato">Contato</a>
       </nav>
 
@@ -62,18 +63,18 @@
     <!-- 1. HERO — Slide 1 Visual Template -->
     <section class="section-dark hero" id="inicio">
       <div class="hero-media" aria-hidden="true">
-        <img src="assets/img/hero-mar.png" alt="" fetchpriority="high">
+        <img src="assets/img/hero-mar.jpg" alt="" fetchpriority="high">
         <div class="hero-overlay"></div>
       </div>
 
       <div class="container hero-content">
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">INSTITUTO CIANO · FLORIANÓPOLIS, SANTA CATARINA</p>
+            <p class="eyebrow hero-eyebrow">INSTITUTO CIANO · FLORIANÓPOLIS - SC</p>
             <h1 class="hero-title">INSTITUTO CIANO</h1>
             <p class="hero-subtitle">Centro de Iniciativas Ambientais, Navais e Oceanográficas</p>
             <p class="hero-tagline">
-              O Instituto CIANO é uma organização dedicada ao desenvolvimento de pesquisas, inovações e soluções para os desafios do oceano, apoiando o desenvolvimento sustentável voltado à economia azul.
+              Dedicados ao desenvolvimento de pesquisas, inovações e soluções para os desafios do oceano, apoiando o desenvolvimento sustentável voltado à economia azul.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#atuacao">Áreas de Atuação</a>
@@ -95,12 +96,6 @@
             </svg>
             <span class="hero-emblem-word">CIANO</span>
           </div>
-        </div>
-
-        <div class="hero-credits">
-          <p class="hero-purpose">
-            O Instituto CIANO é uma iniciativa de pesquisadores e professores com o propósito de contribuir com a preservação, conservação e restauração dos ecossistemas marinhos e costeiros para o bem-estar do planeta e das futuras gerações.
-          </p>
         </div>
       </div>
     </section>
@@ -125,6 +120,9 @@
         <div class="section-header">
           <p class="eyebrow">O INSTITUTO</p>
           <h2 class="section-title">Pesquisa, inovação e educação pelo oceano.</h2>
+          <p class="section-lead">
+            O Instituto CIANO é uma iniciativa de pesquisadores e professores com o propósito de contribuir com a preservação, conservação e restauração dos ecossistemas marinhos e costeiros para o bem-estar do planeta e das futuras gerações.
+          </p>
         </div>
 
         <div class="pillars-grid">
@@ -299,6 +297,7 @@
 
           <figure class="project-photo-frame">
             <img src="assets/img/projects/projeto-vida-embarque.jpg" alt="Equipe e participantes a bordo de embarcação durante atividade do Projeto Vida" loading="lazy">
+            <figcaption class="project-photo-caption">Expedição embarcada reunindo pesquisadores, parceiros e estudantes no Projeto Vida.</figcaption>
           </figure>
         </div>
       </div>
@@ -360,22 +359,22 @@
 
         <div class="partners-grid">
           <div class="partner-card">
-            <img src="assets/img/partners/eco.png" alt="Veleiro ECO" loading="lazy">
+            <img class="partner-logo--compact" src="assets/img/partners/eco.png" alt="Veleiro ECO" loading="lazy">
           </div>
           <div class="partner-card">
             <img src="assets/img/partners/anjos-do-mar.png" alt="Instituto Anjos do Mar Brasil" loading="lazy">
           </div>
           <div class="partner-card">
-            <img src="assets/img/partners/instituto-stela.jpg" alt="Instituto Stela" loading="lazy">
+            <img class="partner-logo--compact" src="assets/img/partners/instituto-stela.jpg" alt="Instituto Stela" loading="lazy">
           </div>
           <div class="partner-card">
             <img src="assets/img/partners/ufsc.png" alt="Universidade Federal de Santa Catarina (UFSC)" loading="lazy">
           </div>
-          <div class="partner-card">
+          <div class="partner-card partner-card--teal">
             <img src="assets/img/partners/canto-das-aguas.png" alt="Complexo Regenerativo Canto das Águas" loading="lazy">
           </div>
           <div class="partner-card">
-            <img src="assets/img/partners/instituto-navegar.png" alt="Instituto Catarinense Navegar" loading="lazy">
+            <img class="partner-logo--wide" src="assets/img/partners/instituto-navegar.png" alt="Instituto Catarinense Navegar" loading="lazy">
           </div>
         </div>
       </div>
@@ -394,10 +393,10 @@
           </div>
 
           <div class="team-filters" role="group" aria-label="Filtrar equipe por vínculo">
-            <button class="filter-btn is-active" type="button" data-filter="all">Todos (17)</button>
-            <button class="filter-btn" type="button" data-filter="cofundador">Cofundadores (6)</button>
-            <button class="filter-btn" type="button" data-filter="associado">Associados (10)</button>
-            <button class="filter-btn" type="button" data-filter="apoiador">Apoiadores (1)</button>
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Todos (17)</button>
+            <button class="filter-btn" type="button" data-filter="cofundador" aria-pressed="false">Cofundadores (6)</button>
+            <button class="filter-btn" type="button" data-filter="associado" aria-pressed="false">Associados (10)</button>
+            <button class="filter-btn" type="button" data-filter="apoiador" aria-pressed="false">Apoiadores (1)</button>
           </div>
         </div>
 
@@ -417,7 +416,7 @@
 
           <article class="card-dark team-card" data-role="cofundador">
             <div class="team-card-top">
-              <img class="team-avatar" src="assets/img/team/mariele-bonfante.png" alt="Mariele Canal Bonfante" loading="lazy">
+              <img class="team-avatar" src="assets/img/team/mariele-bonfante.jpg" alt="Mariele Canal Bonfante" loading="lazy">
               <div>
                 <span class="team-role">Cofundadora</span>
                 <h3>Mariele Canal Bonfante</h3>
@@ -430,7 +429,7 @@
 
           <article class="card-dark team-card" data-role="cofundador">
             <div class="team-card-top">
-              <img class="team-avatar" src="assets/img/team/victor-cury.png" alt="Victor Eduardo Cury Silva" loading="lazy">
+              <img class="team-avatar" src="assets/img/team/victor-cury.jpg" alt="Victor Eduardo Cury Silva" loading="lazy">
               <div>
                 <span class="team-role">Cofundador</span>
                 <h3>Victor Eduardo Cury Silva</h3>
@@ -443,7 +442,7 @@
 
           <article class="card-dark team-card" data-role="associado">
             <div class="team-card-top">
-              <img class="team-avatar" src="assets/img/team/renata-santos.png" alt="Renata Santos" loading="lazy">
+              <img class="team-avatar" src="assets/img/team/renata-santos.jpg" alt="Renata Santos" loading="lazy">
               <div>
                 <span class="team-role">Associada</span>
                 <h3>Renata Santos</h3>
@@ -456,7 +455,7 @@
 
           <article class="card-dark team-card" data-role="apoiador">
             <div class="team-card-top">
-              <img class="team-avatar" src="assets/img/team/pedro-guimaraes.png" alt="Prof. Pedro Veras Guimarães" loading="lazy">
+              <img class="team-avatar" src="assets/img/team/pedro-guimaraes.jpg" alt="Prof. Pedro Veras Guimarães" loading="lazy">
               <div>
                 <span class="team-role">Apoiador</span>
                 <h3>Prof. Pedro Veras Guimarães</h3>
@@ -547,7 +546,7 @@
 
           <article class="card-dark team-card" data-role="associado">
             <div class="team-card-top">
-              <img class="team-avatar" src="assets/img/team/eduardo-bastos.png" alt="Eduardo Oliveira Bastos" loading="lazy">
+              <img class="team-avatar" src="assets/img/team/eduardo-bastos.jpg" alt="Eduardo Oliveira Bastos" loading="lazy">
               <div>
                 <span class="team-role">Associado</span>
                 <h3>Eduardo Oliveira Bastos</h3>
@@ -560,7 +559,7 @@
 
           <article class="card-dark team-card" data-role="associado">
             <div class="team-card-top">
-              <img class="team-avatar" src="assets/img/team/danilo-filipkowski.png" alt="Danilo Filipkowski" loading="lazy">
+              <img class="team-avatar" src="assets/img/team/danilo-filipkowski.jpg" alt="Danilo Filipkowski" loading="lazy">
               <div>
                 <span class="team-role">Associado</span>
                 <h3>Danilo Filipkowski</h3>
@@ -586,7 +585,7 @@
 
           <article class="card-dark team-card" data-role="associado">
             <div class="team-card-top">
-              <img class="team-avatar" src="assets/img/team/pablo-alarcon.png" alt="Pablo Donnangelo Alarcon" loading="lazy">
+              <img class="team-avatar" src="assets/img/team/pablo-alarcon.jpg" alt="Pablo Donnangelo Alarcon" loading="lazy">
               <div>
                 <span class="team-role">Associado</span>
                 <h3>Pablo Donnangelo Alarcon</h3>
@@ -599,7 +598,7 @@
 
           <article class="card-dark team-card" data-role="associado">
             <div class="team-card-top">
-              <img class="team-avatar" src="assets/img/team/carla-leite.png" alt="Carla Leite" loading="lazy">
+              <img class="team-avatar" src="assets/img/team/carla-leite.jpg" alt="Carla Leite" loading="lazy">
               <div>
                 <span class="team-role">Associada</span>
                 <h3>Carla Leite</h3>
@@ -623,6 +622,69 @@
             </p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- 8. EDITAIS E CHAMADAS — Light Ice -->
+    <section class="section-light section-pad has-watermark" id="editais">
+      <div class="watermark-emblem" aria-hidden="true">
+        <svg class="wave-globe" viewBox="0 0 120 120">
+          <g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round">
+            <path d="M36 22c8-5 16-5 24 0s16 5 24 0"/>
+            <path d="M22 34c13-6 25-6 38 0s25 6 38 0"/>
+            <path d="M14 47c15-6.5 31-6.5 46 0s31 6.5 46 0"/>
+            <path d="M12 60c16-6.5 32-6.5 48 0s32 6.5 48 0"/>
+            <path d="M14 73c15-6.5 31-6.5 46 0s31 6.5 46 0"/>
+            <path d="M22 86c13-6 25-6 38 0s25 6 38 0"/>
+            <path d="M36 98c8-4.5 16-4.5 24 0s16 4.5 24 0"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="editais-header">
+          <div>
+            <p class="eyebrow">EDITAIS E CHAMADAS</p>
+            <h2 class="section-title">Editais</h2>
+            <p class="section-lead">Acompanhe as chamadas públicas em andamento e o histórico de seleções do Instituto CIANO.</p>
+          </div>
+          <div class="editais-filters" role="group" aria-label="Filtrar editais por situação">
+            <button class="filter-btn filter-btn--light is-active" type="button" data-edital-filter="all" aria-pressed="true">Todos (1)</button>
+            <button class="filter-btn filter-btn--light" type="button" data-edital-filter="andamento" aria-pressed="false">Em andamento (1)</button>
+            <button class="filter-btn filter-btn--light" type="button" data-edital-filter="historico" aria-pressed="false">Histórico (0)</button>
+          </div>
+        </div>
+
+        <div class="editais-list">
+          <article class="edital-card" data-status="andamento">
+            <div class="edital-top">
+              <span class="status-badge status-badge--open">Em andamento</span>
+              <span class="edital-code">EDITAL CIANO_011/2026</span>
+            </div>
+            <h3>Seleção de estudante voluntário(a) — Comunicação e Mídias Sociais</h3>
+            <p class="edital-summary">
+              Chamada para estudante de graduação da UFSC atuar no projeto <strong>CIANO Farol</strong> — dando visibilidade à trajetória de graduandos e pesquisadores em início de carreira por meio de entrevistas e divulgação científica — e apoiar a comunicação institucional e mídias sociais do Instituto.
+            </p>
+            <ul class="edital-meta" aria-label="Detalhes do edital">
+              <li><strong>Vaga:</strong> 1 vaga (voluntariado)</li>
+              <li><strong>Carga horária:</strong> ~12h semanais · Híbrido</li>
+              <li><strong>Duração:</strong> 6 meses (início em jan/2027)</li>
+              <li><strong>Inscrições:</strong> até 07/12/2026 às 23h59</li>
+            </ul>
+            <div class="edital-actions">
+              <a class="btn btn-primary" href="https://drive.google.com/file/d/19eNe8oBq1HSLVGUWAjm33aSYmO8MQ8Xt/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                Acessar Edital (PDF)
+              </a>
+              <a class="btn btn-outline-dark" href="https://forms.gle/GP9gYQ7AcsBb9CKfA" target="_blank" rel="noopener noreferrer">
+                Formulário de Inscrição
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="editais-empty" id="editais-empty" hidden>
+          Ainda não há editais encerrados registrados no histórico.
+        </p>
       </div>
     </section>
   </main>
@@ -657,9 +719,23 @@
             </li>
             <li>
               <span class="detail-label">SOCIAL</span>
-              <a class="social-link" href="https://www.instagram.com/institutociano/" target="_blank" rel="noopener noreferrer">
-                Instagram @institutociano
-              </a>
+              <div class="social-links">
+                <a class="social-link" href="https://www.instagram.com/institutociano/" target="_blank" rel="noopener noreferrer">
+                  <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                  </svg>
+                  <span>Instagram @institutociano</span>
+                </a>
+                <a class="social-link" href="https://www.youtube.com/@CianoInstituto" target="_blank" rel="noopener noreferrer">
+                  <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" stroke="none"/>
+                  </svg>
+                  <span>YouTube @CianoInstituto</span>
+                </a>
+              </div>
             </li>
           </ul>
         </div>
@@ -669,7 +745,7 @@
           <form id="contact-form" novalidate>
             <div class="form-row">
               <div class="form-field">
-                <label for="nome">Nome</label>
+                <label for="nome">Nome *</label>
                 <input id="nome" name="nome" type="text" autocomplete="given-name" placeholder="Seu nome" required>
               </div>
               <div class="form-field">
@@ -685,7 +761,7 @@
 
             <div class="form-field">
               <label for="assunto">Assunto</label>
-              <input id="assunto" name="assunto" type="text" placeholder="Ex.: Parcerias, Projetos, Cursos e Palestras">
+              <input id="assunto" name="assunto" type="text" placeholder="Ex.: Parcerias, projetos ou cursos">
             </div>
 
             <div class="form-field">
@@ -727,6 +803,7 @@
           <a href="#projetos">Projetos</a>
           <a href="#parceiros">Parceiros</a>
           <a href="#equipe">Equipe</a>
+          <a href="#editais">Editais</a>
         </nav>
       </div>
     </div>
@@ -746,6 +823,7 @@
     <figure class="lightbox-figure">
       <img id="lightbox-img" src="" alt="">
       <figcaption id="lightbox-caption"></figcaption>
+      <p class="lightbox-counter" id="lightbox-counter" aria-live="polite"></p>
     </figure>
     <button class="lightbox-next" type="button" aria-label="Próxima foto">&#8250;</button>
   </div>

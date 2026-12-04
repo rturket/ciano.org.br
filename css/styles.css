@@ -14,12 +14,14 @@
   --ice-200: #E3EBF2;
   --white: #FFFFFF;
 
-  --coral-500: #E05A2B;
-  --coral-600: #C74B20;
-  --coral-400: #EA744B;
+  --coral-500: #C74B20;
+  --coral-600: #AE3E18;
+  --coral-400: #FF9E78;
+  --coral-on-dark: #FF9E78;
+  --coral-on-light: #C24117;
 
   --text-light: #C6D5E4;
-  --text-light-muted: #8EA6BE;
+  --text-light-muted: #A9BFD4;
   --text-dark: #0A2239;
   --text-dark-body: #3C5166;
   --text-dark-muted: #5E748A;
@@ -168,7 +170,7 @@ button {
   right: 40px;
   width: 82px;
   height: 82px;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.06);
 }
 
 .wave-globe {
@@ -184,8 +186,22 @@ button {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--coral-500);
+  color: var(--coral-on-light);
   margin-bottom: 12px;
+}
+
+.section-dark .eyebrow,
+.section-footer .eyebrow,
+.page-404 .eyebrow {
+  color: var(--coral-on-dark);
+}
+
+.section-lead {
+  margin-top: 14px;
+  font-size: 1.02rem;
+  color: var(--text-dark-body);
+  max-width: 64ch;
+  line-height: 1.68;
 }
 
 .section-title {
@@ -316,10 +332,10 @@ button {
 }
 
 .brand-sub {
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   color: var(--text-light-muted);
   letter-spacing: 0.01em;
-  max-width: 240px;
+  max-width: 260px;
 }
 
 .site-nav {
@@ -403,12 +419,11 @@ button {
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: 100vh;
-  min-height: 660px;
+  min-height: clamp(660px, 92vh, 880px);
   display: flex;
   align-items: flex-end;
   padding-top: calc(var(--header-height) + 48px);
-  padding-bottom: 40px;
+  padding-bottom: 64px;
   overflow: hidden;
   background-color: var(--navy-900);
 }
@@ -431,24 +446,65 @@ button {
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(10, 34, 57, 0.38) 0%,
-    rgba(10, 34, 57, 0.44) 30%,
-    rgba(10, 34, 57, 0.9) 60%,
-    var(--navy-900) 76%,
+    rgba(10, 34, 57, 0.48) 0%,
+    rgba(10, 34, 57, 0.64) 28%,
+    rgba(10, 34, 57, 0.92) 56%,
+    var(--navy-900) 74%,
     var(--navy-950) 100%
   );
 }
 
 .hero-content {
   width: 100%;
-  padding-top: 170px;
+  padding-top: 120px;
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 40px;
+  align-items: center;
+  gap: 48px;
+}
+
+.section-dark .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(7, 24, 41, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #F5F9FC;
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(4, 14, 24, 0.32);
+}
+
+.section-dark .hero-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral-on-dark);
+  flex-shrink: 0;
+}
+
+/* Option B: plain warm-peach eyebrow over darker gradient */
+.section-dark .hero-eyebrow.hero-eyebrow--plain {
+  display: block;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+  color: #FFD1BA;
+  text-shadow: 0 2px 12px rgba(4, 14, 24, 0.85);
+}
+
+.section-dark .hero-eyebrow.hero-eyebrow--plain::before {
+  display: none;
 }
 
 .hero-title {
@@ -474,7 +530,8 @@ button {
   font-style: italic;
   font-size: clamp(1.02rem, 1.55vw, 1.22rem);
   line-height: 1.55;
-  color: var(--coral-400);
+  color: #E8F0F8;
+  text-shadow: 0 1px 8px rgba(4, 14, 24, 0.45);
 }
 
 .hero-actions {
@@ -488,33 +545,21 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 14px;
   color: var(--white);
-  padding-bottom: 6px;
+  padding-inline: 16px;
+  filter: drop-shadow(0 12px 32px rgba(4, 14, 24, 0.45));
 }
 
 .hero-emblem .wave-globe {
-  width: 96px;
-  height: 96px;
+  width: clamp(148px, 14vw, 196px);
+  height: clamp(148px, 14vw, 196px);
 }
 
 .hero-emblem-word {
   font-weight: 700;
-  font-size: 1.45rem;
-  letter-spacing: 0.1em;
-}
-
-.hero-credits {
-  margin-top: 38px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.hero-purpose {
-  max-width: 78ch;
-  font-size: 0.92rem;
-  line-height: 1.62;
-  color: var(--text-light);
+  font-size: clamp(1.75rem, 2.2vw, 2.25rem);
+  letter-spacing: 0.16em;
 }
 
 /* ==========================================================================
@@ -545,7 +590,7 @@ button {
   display: inline-block;
   font-size: 0.96rem;
   font-weight: 700;
-  color: var(--coral-500);
+  color: var(--coral-on-light);
   margin-bottom: 10px;
 }
 
@@ -713,12 +758,22 @@ button {
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-photo);
+  align-self: center;
 }
 
 .project-photo-frame img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.project-photo-caption {
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-dark-muted);
+  background: var(--white);
+  border-top: 1px solid var(--ice-200);
 }
 
 /* ==========================================================================
@@ -795,6 +850,12 @@ button {
   align-items: center;
   justify-content: center;
   box-shadow: var(--shadow-card-light);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.partner-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .partner-card img {
@@ -802,6 +863,24 @@ button {
   max-width: 100%;
   width: auto;
   object-fit: contain;
+}
+
+.partner-card--teal {
+  background: #1C5982;
+  border-color: #174B6E;
+  padding: 12px;
+}
+
+.partner-card--teal img {
+  max-height: 92px;
+}
+
+.partner-card img.partner-logo--compact {
+  max-height: 98px;
+}
+
+.partner-card img.partner-logo--wide {
+  max-height: 68px;
 }
 
 /* ==========================================================================
@@ -855,6 +934,12 @@ button {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.team-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
 }
 
 .team-card[hidden] {
@@ -873,7 +958,7 @@ button {
   border-radius: 50%;
   object-fit: cover;
   object-position: center 20%;
-  border: 2px solid rgba(224, 90, 43, 0.55);
+  border: 2px solid rgba(255, 158, 120, 0.45);
   flex-shrink: 0;
   background: var(--navy-900);
 }
@@ -884,7 +969,7 @@ button {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--coral-400);
+  color: var(--coral-on-dark);
   margin-bottom: 3px;
 }
 
@@ -898,11 +983,11 @@ button {
 .team-card p {
   font-size: 0.89rem;
   color: var(--text-light-muted);
-  line-height: 1.62;
+  line-height: 1.65;
 }
 
 .team-link {
-  color: var(--coral-400);
+  color: var(--coral-on-dark);
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color var(--transition);
@@ -913,13 +998,174 @@ button {
 }
 
 /* ==========================================================================
+   8. Editais e Chamadas (Light)
+   ========================================================================== */
+.editais-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.editais-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn--light {
+  border-color: rgba(10, 34, 57, 0.22);
+  color: var(--navy-900);
+  background: var(--white);
+}
+
+.filter-btn--light:hover {
+  border-color: var(--coral-on-light);
+  color: var(--coral-on-light);
+}
+
+.filter-btn--light.is-active {
+  background: var(--coral-500);
+  border-color: var(--coral-500);
+  color: var(--white);
+}
+
+.editais-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.edital-card {
+  background: var(--white);
+  border: 1px solid var(--ice-200);
+  border-left: 4px solid var(--coral-500);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-card-light);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.edital-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.edital-card[hidden] {
+  display: none;
+}
+
+.edital-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.status-badge--open {
+  background: #E6F6EF;
+  color: #0B5D41;
+  border: 1px solid #B7E4D1;
+}
+
+.status-badge--closed {
+  background: var(--ice-200);
+  color: var(--text-dark-body);
+}
+
+.edital-code {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-dark-muted);
+}
+
+.edital-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  line-height: 1.3;
+  color: var(--navy-900);
+  margin-bottom: 10px;
+}
+
+.edital-summary {
+  font-size: 0.96rem;
+  color: var(--text-dark-body);
+  line-height: 1.68;
+  max-width: 78ch;
+}
+
+.edital-meta {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.edital-meta li {
+  background: var(--ice-100);
+  border: 1px solid var(--ice-200);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-size: 0.84rem;
+  color: var(--text-dark);
+}
+
+.edital-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-outline-dark {
+  background: var(--white);
+  border-color: rgba(10, 34, 57, 0.28);
+  color: var(--navy-900);
+}
+
+.btn-outline-dark:hover {
+  background: var(--ice-100);
+  border-color: var(--navy-900);
+}
+
+.editais-empty {
+  background: var(--white);
+  border: 1px dashed var(--ice-200);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  text-align: center;
+  color: var(--text-dark-muted);
+  font-size: 0.96rem;
+}
+
+.editais-empty[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
    8. Contato & Rodapé
    ========================================================================== */
 .section-footer {
   background: var(--navy-950);
   color: var(--text-light);
   padding-top: 84px;
-  padding-bottom: 34px;
+  padding-bottom: 88px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -947,7 +1193,7 @@ button {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--coral-400);
+  color: var(--coral-on-dark);
 }
 
 .contact-details a {
@@ -956,7 +1202,27 @@ button {
 }
 
 .contact-details a:hover {
-  color: var(--coral-400);
+  color: var(--coral-on-dark);
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 2px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+}
+
+.social-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 .phone-links {
@@ -1004,23 +1270,24 @@ button {
   width: 100%;
   padding: 11px 13px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   background: var(--navy-950);
   color: var(--white);
   font-family: var(--font-sans);
   font-size: 0.94rem;
-  transition: border-color var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .form-field input::placeholder,
 .form-field textarea::placeholder {
-  color: rgba(142, 166, 190, 0.6);
+  color: rgba(180, 200, 220, 0.78);
 }
 
 .form-field input:focus,
 .form-field textarea:focus {
   outline: none;
-  border-color: var(--coral-400);
+  border-color: var(--coral-on-dark);
+  box-shadow: 0 0 0 3px rgba(255, 158, 120, 0.35);
 }
 
 .form-actions {
@@ -1048,6 +1315,7 @@ button {
 .footer-bottom {
   margin-top: 56px;
   padding-top: 24px;
+  padding-right: 72px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-wrap: wrap;
@@ -1143,6 +1411,12 @@ button {
   font-size: 0.92rem;
 }
 
+.lightbox-counter {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--text-light-muted);
+}
+
 .lightbox-close,
 .lightbox-prev,
 .lightbox-next {
@@ -1159,6 +1433,14 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: var(--coral-on-dark);
 }
 
 .lightbox-close {
@@ -1205,11 +1487,19 @@ button {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 1080px) {
+@media (max-width: 1180px) and (min-width: 901px) {
   .brand-sub {
     display: none;
   }
+}
 
+@media (max-width: 1180px) {
+  .site-nav {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 1080px) {
   .partners-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1220,6 +1510,24 @@ button {
 }
 
 @media (max-width: 900px) {
+  .brand {
+    min-width: 0;
+    flex-shrink: 1;
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-sub {
+    display: block;
+    font-size: 0.66rem;
+    line-height: 1.25;
+    max-width: 225px;
+  }
+
   .site-nav {
     position: fixed;
     top: var(--header-height);
@@ -1268,12 +1576,24 @@ button {
     padding-block: 64px;
   }
 
+  .hero {
+    padding-top: calc(var(--header-height) + 28px);
+    padding-bottom: 56px;
+  }
+
   .hero-content {
-    padding-top: 140px;
+    padding-top: 48px;
   }
 
   .hero-media img {
     height: 62%;
+  }
+
+  .section-dark .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    padding: 6px 12px;
+    white-space: nowrap;
   }
 
   .pillars-grid,
@@ -1295,6 +1615,14 @@ button {
     right: 14px;
   }
 
+  .edital-card {
+    padding: 22px 18px;
+  }
+
+  .footer-bottom {
+    padding-right: 0;
+  }
+
   .contact-form-card {
     padding: 22px 18px;
   }
@@ -1305,5 +1633,13 @@ button {
 
   .lightbox-next {
     right: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .section-dark .hero-eyebrow {
+    font-size: 0.63rem;
+    letter-spacing: 0.05em;
+    padding: 5px 10px;
   }
 }
