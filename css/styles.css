@@ -1083,6 +1083,12 @@ button {
   border: 1px solid #B7E4D1;
 }
 
+.status-badge--updated {
+  background: #FFF3ED;
+  color: #9A3210;
+  border: 1px solid #F2C4AF;
+}
+
 .status-badge--closed {
   background: var(--ice-200);
   color: var(--text-dark-body);
@@ -1110,6 +1116,99 @@ button {
   max-width: 78ch;
 }
 
+.edital-update {
+  margin-top: 20px;
+  padding: 18px 20px;
+  background: #FDF7F4;
+  border: 1px solid #F2D3C4;
+  border-left: 3px solid var(--coral-500);
+  border-radius: var(--radius-sm);
+}
+
+.edital-update-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.edital-update-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--coral-on-light);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.edital-update-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.4;
+}
+
+.edital-update-desc {
+  font-size: 0.88rem;
+  color: var(--text-dark-body);
+  line-height: 1.6;
+  max-width: 82ch;
+}
+
+.edital-schedule {
+  margin: 16px 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.schedule-item {
+  background: var(--white);
+  border: 1px solid var(--ice-200);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.schedule-item.is-updated {
+  border-color: #EABAA5;
+  box-shadow: 0 2px 8px rgba(199, 75, 32, 0.06);
+}
+
+.schedule-item dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-dark-muted);
+}
+
+.schedule-item dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--navy-900);
+}
+
+.schedule-item dd del {
+  font-size: 0.76rem;
+  color: var(--text-dark-muted);
+  text-decoration-thickness: 1.5px;
+}
+
+.schedule-item dd strong {
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.schedule-item.is-updated dd strong {
+  color: #9A3210;
+}
+
 .edital-meta {
   margin-top: 18px;
   display: flex;
@@ -1126,11 +1225,141 @@ button {
   color: var(--text-dark);
 }
 
+.edital-meta li.is-highlight {
+  background: #FFF3ED;
+  border-color: #F2C4AF;
+  color: #7D270A;
+}
+
 .edital-actions {
   margin-top: 22px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.edital-versions {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ice-200);
+}
+
+.edital-versions-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-dark-muted);
+  margin-bottom: 12px;
+}
+
+.edital-versions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edital-version {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--ice-200);
+  transition: border-color var(--transition), opacity var(--transition);
+}
+
+.edital-version.is-current {
+  background: var(--ice-100);
+  border-color: #CBD9E6;
+}
+
+.edital-version.is-archived {
+  background: var(--white);
+  opacity: 0.84;
+}
+
+.edital-version.is-archived:hover {
+  opacity: 1;
+}
+
+.edital-version-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.edital-version-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.version-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.version-pill--current {
+  background: #E6F6EF;
+  color: #0B5D41;
+  border: 1px solid #B7E4D1;
+}
+
+.version-pill--archived {
+  background: var(--ice-200);
+  color: var(--text-dark-muted);
+  border: 1px solid #D2DDE8;
+}
+
+.edital-version-date {
+  font-size: 0.78rem;
+  color: var(--text-dark-muted);
+  font-weight: 500;
+}
+
+.edital-version-name {
+  font-size: 0.88rem;
+  color: var(--navy-900);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.edital-version.is-archived .edital-version-name {
+  color: var(--text-dark-body);
+  font-weight: 500;
+}
+
+.edital-version-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--coral-on-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+.edital-version-link:hover {
+  color: var(--navy-900);
+}
+
+.edital-version.is-archived .edital-version-link {
+  color: var(--text-dark-muted);
+}
+
+.edital-version.is-archived .edital-version-link:hover {
+  color: var(--navy-900);
 }
 
 .btn-outline-dark {
@@ -1566,6 +1795,10 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .edital-schedule {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .hero-emblem {
     display: none;
   }
@@ -1617,6 +1850,19 @@ button {
 
   .edital-card {
     padding: 22px 18px;
+  }
+
+  .edital-update {
+    padding: 15px 14px;
+  }
+
+  .edital-schedule {
+    grid-template-columns: 1fr;
+  }
+
+  .edital-version {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .footer-bottom {

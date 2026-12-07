@@ -17,6 +17,7 @@ $mimeTypes = @{
   '.webp' = 'image/webp'
   '.ico'  = 'image/x-icon'
   '.json' = 'application/json; charset=utf-8'
+  '.pdf'  = 'application/pdf'
 }
 
 $listener = [System.Net.HttpListener]::new()
